@@ -1,0 +1,34 @@
+@layer layout {
+  .l-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    width: 100%;
+    column-gap: var(--gutter);
+    max-width: var(--grid-max);
+    margin-inline: auto;
+    padding-inline: var(--margin);
+
+    &--sub {
+      grid-template-columns: subgrid;
+      max-width: none;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+
+    &--debug {
+      --col-w: calc((100% - (var(--cols) - 1) * var(--gutter)) / var(--cols));
+
+      background: repeating-linear-gradient(
+        to right,
+        rgb(255 0 0 / 12%) 0 var(--col-w),
+        transparent var(--col-w) calc(var(--col-w) + var(--gutter))
+      );
+      background-origin: content-box;
+      background-clip: content-box;
+    }
+  }
+
+  .l-section {
+    padding-top: var(--section-gap);
+  }
+}
