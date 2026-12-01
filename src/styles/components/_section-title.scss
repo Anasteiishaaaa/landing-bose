@@ -1,0 +1,13 @@
+@layer components {
+  .section-title {
+    font-size: var(--fs-title);
+    line-height: 1;
+    letter-spacing: -0.033em;
+    text-align: center;
+    text-wrap: balance;
+
+    &--left {
+      text-align: left;
+    }
+  }
+}

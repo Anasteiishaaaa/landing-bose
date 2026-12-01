@@ -1,0 +1,33 @@
+@layer components {
+  .product-card {
+    display: grid;
+    align-content: start;
+
+    &__media {
+      margin-bottom: 31px;
+    }
+
+    &__img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: contain;
+    }
+
+    &__name {
+      font-size: 1rem;
+      line-height: 24px;
+    }
+
+    &__category {
+      margin-top: 6px;
+      line-height: 24px;
+    }
+
+    &__price {
+      margin-top: 9px;
+      font-weight: 700;
+      line-height: 24px;
+    }
+  }
+}
