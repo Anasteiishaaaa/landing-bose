@@ -1,0 +1,134 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .menu {
+    position: relative;
+
+    &__toggle {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    &__burger,
+    &__close {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+    }
+
+    &__toggle:hover ~ &__burger {
+      --burger-top: 0.7222;
+      --burger-bottom: 0.5;
+    }
+
+    &__toggle:focus-visible ~ &__burger {
+      @include focus-ring;
+    }
+
+    &__overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      padding-block: var(--header-pad);
+      overflow-y: auto;
+      background: var(--color-sky);
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+    }
+
+    &__toggle:checked ~ &__overlay {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    &__toggle:checked:focus-visible ~ &__overlay &__close {
+      @include focus-ring;
+    }
+
+    &__bar {
+      grid-column: 1 / -1;
+      align-items: center;
+    }
+
+    &__logo {
+      grid-column: 1 / span 1;
+
+      @include mq(md) {
+        grid-column: 1 / span 3;
+      }
+    }
+
+    &__close {
+      grid-column: 2 / -1;
+      justify-self: end;
+      margin-inline-end: calc((var(--icon-size) - 48px) / 2 + var(--icon-inset));
+      cursor: pointer;
+
+      @include mq(md) {
+        grid-column: 4 / -1;
+      }
+    }
+
+    &__content {
+      grid-column: 1 / -1;
+      margin-top: 27px;
+
+      @include mq(md) {
+        margin-top: 64px;
+      }
+    }
+
+    &__link {
+      display: block;
+      padding-block: 16px;
+      font-size: 1.375rem;
+      font-weight: 700;
+      line-height: 22px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 8px;
+      transition: text-decoration-color 0.2s ease;
+
+      &:hover {
+        text-decoration-color: currentcolor;
+      }
+    }
+
+    &__phone {
+      display: block;
+      margin-top: 25px;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 24px;
+    }
+
+    &__order {
+      display: inline-block;
+      margin-top: 18px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid currentcolor;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+  }
+
+  :root:has(.menu__toggle:checked) {
+    overflow: hidden;
+  }
+}

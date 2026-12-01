@@ -1,0 +1,23 @@
+.menu
+  input#menu-toggle.menu__toggle(type="checkbox" aria-label="Menu" aria-controls="menu")
+  label.menu__burger(for="menu-toggle" aria-hidden="true")
+    svg.burger(viewBox="0 0 24 24" focusable="false")
+      rect.burger__line.burger__line--top(y="4" width="24" height="2.67" rx="1.33")
+      rect.burger__line.burger__line--mid(y="10.67" width="24" height="2.67" rx="1.33")
+      rect.burger__line.burger__line--bottom(y="17.33" width="24" height="2.67" rx="1.33")
+  #menu.menu__overlay
+    .menu__inner.l-grid
+      .menu__bar.l-grid.l-grid--sub
+        a.logo.menu__logo(href="#top" aria-label="Bose, home")
+          svg.logo__img(viewBox="0 0 2000 251" aria-hidden="true" focusable="false")
+            use(href="#i-logo")
+        label.menu__close(for="menu-toggle" aria-hidden="true")
+          +icon("close")
+      .menu__content
+        nav(aria-label="Main")
+          ul
+            each item in navItems
+              li
+                a.menu__link(href=item.href)= item.label
+        a.menu__phone(href=site.phone.href)= site.phone.text
+        a.menu__order(href=site.phone.href) Call to order
