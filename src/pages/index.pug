@@ -1,0 +1,40 @@
+extends ../layouts/main.pug
+
+block head
+  link(
+    rel="preload"
+    as="image"
+    type="image/avif"
+    media="(min-width: 1260px)"
+    imagesrcset="/src/assets/images/hero-desktop-1260.avif 1260w, /src/assets/images/hero-desktop-1920.avif 1920w, /src/assets/images/hero-desktop-2520.avif 2520w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  )
+  link(
+    rel="preload"
+    as="image"
+    type="image/avif"
+    media="(min-width: 744px) and (max-width: 1259.98px)"
+    imagesrcset="/src/assets/images/hero-tablet-744.avif 744w, /src/assets/images/hero-tablet-1488.avif 1488w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  )
+  link(
+    rel="preload"
+    as="image"
+    type="image/avif"
+    media="(max-width: 743.98px)"
+    imagesrcset="/src/assets/images/hero-mobile-320.avif 320w, /src/assets/images/hero-mobile-640.avif 640w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  )
+
+block content
+  include ../components/header.pug
+  main
+    include ../components/sections/hero.pug
+    include ../components/sections/recommended.pug
+    include ../components/sections/categories.pug
+    include ../components/sections/benefits.pug
+    include ../components/sections/contacts.pug
+    include ../components/sections/banner.pug
