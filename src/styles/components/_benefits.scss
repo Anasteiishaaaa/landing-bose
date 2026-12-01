@@ -1,0 +1,45 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .benefits {
+    row-gap: 29px;
+
+    &__title {
+      grid-column: 1 / -1;
+
+      @include mq(md) {
+        grid-column: 1 / span 3;
+      }
+
+      @include mq(lg) {
+        grid-column: 1 / span 5;
+      }
+    }
+
+    &__body {
+      grid-column: 1 / -1;
+
+      @include mq(md) {
+        grid-column: 4 / -1;
+        margin-top: -3px;
+      }
+
+      @include mq(lg) {
+        grid-column: 6 / span 5;
+        margin-top: 0;
+      }
+    }
+
+    &__list {
+      display: grid;
+      gap: 14px;
+      font-weight: 700;
+      line-height: 24px;
+    }
+
+    &__text {
+      margin-top: 40px;
+      line-height: 27px;
+    }
+  }
+}
