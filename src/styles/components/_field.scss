@@ -1,0 +1,50 @@
+@layer components {
+  .field {
+    display: block;
+
+    &__control {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 0 16px;
+      border: 1px solid transparent;
+      border-radius: 24px;
+      background: var(--color-field);
+      font-size: 0.875rem;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+
+      &::placeholder {
+        color: var(--color-placeholder);
+        opacity: 1;
+      }
+
+      &:hover {
+        background: var(--color-field-hover);
+      }
+
+      &:not(:placeholder-shown) {
+        border-color: var(--color-line);
+        background: var(--color-white);
+      }
+
+      &:focus-visible {
+        border-color: var(--color-ink);
+        background: var(--color-white);
+        outline-offset: 2px;
+      }
+
+      &:user-invalid {
+        border-color: var(--color-error);
+      }
+    }
+
+    &__control--textarea {
+      min-height: 148px;
+      padding-block: 14px;
+      line-height: 20px;
+      resize: none;
+    }
+  }
+}

@@ -1,0 +1,24 @@
+section#contacts.contacts.l-section.l-grid(aria-labelledby="contacts-title")
+  h2#contacts-title.section-title.contacts__title Contact us
+  form.contacts__form(action="#" method="post")
+    +field("name", "Name", { autocomplete: "name" })
+    +field("email", "Email", { type: "email", autocomplete: "email" })
+    +field("message", "Message", { textarea: true })
+    +button("Send", "outline").contacts__submit
+  dl.contacts__info
+    .info
+      dt.info__label Phone
+      dd.info__value
+        a.info__link(href=site.phone.href)= site.phone.text
+    .info
+      dt.info__label Email
+      dd.info__value
+        a.info__link(href=`mailto:${site.email}`)= site.email
+    .info
+      dt.info__label Address
+      dd.info__value
+        address.info__value
+          each line, i in site.address
+            if i
+              br
+            = line

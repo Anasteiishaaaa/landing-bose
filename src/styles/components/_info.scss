@@ -1,0 +1,26 @@
+@layer components {
+  .info {
+    &__label {
+      color: var(--color-muted);
+      font-size: 0.875rem;
+      line-height: 20px;
+    }
+
+    &__value {
+      margin-top: 8px;
+      font-style: normal;
+      line-height: 23px;
+    }
+
+    &__link {
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.2s ease;
+
+      &:hover {
+        text-decoration-color: currentcolor;
+      }
+    }
+  }
+}

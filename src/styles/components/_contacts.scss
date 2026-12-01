@@ -1,0 +1,49 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .contacts {
+    padding-bottom: calc(var(--section-gap) - 3px);
+
+    &__title {
+      grid-column: 1 / -1;
+      margin-bottom: var(--form-title-gap);
+    }
+
+    &__form {
+      display: grid;
+      grid-column: 1 / -1;
+      gap: 16px;
+      align-content: start;
+
+      @include mq(md) {
+        grid-column: 1 / span 3;
+      }
+
+      @include mq(lg) {
+        grid-column: 1 / span 5;
+      }
+    }
+
+    &__submit {
+      min-height: 58px;
+      margin-top: 14px;
+    }
+
+    &__info {
+      display: grid;
+      grid-column: 1 / -1;
+      gap: 23px;
+      align-content: start;
+      margin-top: 49px;
+
+      @include mq(md) {
+        grid-column: 4 / -1;
+        margin-top: 0;
+      }
+
+      @include mq(lg) {
+        grid-column: 8 / span 5;
+      }
+    }
+  }
+}
