@@ -1,0 +1,8 @@
+section#categories.categories.l-section.l-grid(aria-labelledby="categories-title")
+  h2#categories-title.section-title.categories__title Browse Bose#[br]products by category
+  ul.categories__list.l-grid.l-grid--sub
+    each group in categories
+      each item, index in group.items
+        li(class=`categories__item--${item.type}`)
+          +category(item, index === 0 ? group.title : null)
+  +button("View all", "dark", "#categories").categories__more

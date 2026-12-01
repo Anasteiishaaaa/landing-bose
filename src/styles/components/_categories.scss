@@ -1,0 +1,53 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .categories {
+    &__title {
+      grid-column: 1 / -1;
+      margin-bottom: var(--title-gap);
+    }
+
+    &__list {
+      grid-column: 1 / -1;
+      row-gap: var(--cat-gap);
+    }
+
+    // широке / вузьке зображення: 1+1 → 4+2 / 2+4 → 8+4 / 4+8 колонок
+    &__item--wide {
+      grid-column: span 1;
+
+      @include mq(md) {
+        grid-column: span 4;
+      }
+
+      @include mq(lg) {
+        grid-column: span 8;
+      }
+    }
+
+    &__item--narrow {
+      grid-column: span 1;
+
+      @include mq(md) {
+        grid-column: span 2;
+      }
+
+      @include mq(lg) {
+        grid-column: span 4;
+      }
+    }
+
+    &__more {
+      grid-column: 1 / -1;
+      margin-top: var(--cat-gap);
+
+      @include mq(md) {
+        grid-column: 2 / span 4;
+      }
+
+      @include mq(lg) {
+        grid-column: 5 / span 4;
+      }
+    }
+  }
+}

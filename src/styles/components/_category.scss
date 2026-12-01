@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .category {
+    &__img {
+      width: 100%;
+      height: var(--cat-h);
+      object-fit: cover;
+      object-position: var(--pos, 50% 50%);
+
+      @include mq(md) {
+        object-position: var(--pos-md, 50% 50%);
+      }
+
+      @include mq(lg) {
+        object-position: var(--pos-lg, 50% 50%);
+      }
+    }
+
+    &__caption {
+      margin-top: var(--cap-gap);
+      font-size: var(--fs-caption);
+      font-weight: 700;
+      line-height: 24px;
+      white-space: nowrap;
+    }
+  }
+}

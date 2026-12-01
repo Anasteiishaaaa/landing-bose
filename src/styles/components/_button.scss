@@ -1,0 +1,50 @@
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding-inline: 32px;
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+
+    &--dark {
+      background: var(--color-ink);
+      color: var(--color-white);
+
+      &:hover {
+        border-color: var(--color-ink-hover);
+        background: var(--color-ink-hover);
+      }
+
+      &:active {
+        border-color: var(--color-ink-active);
+        background: var(--color-ink-active);
+      }
+    }
+
+    &--outline {
+      background: transparent;
+      color: var(--color-ink);
+
+      &:hover {
+        background: var(--color-ink);
+        color: var(--color-white);
+      }
+
+      &:active {
+        border-color: var(--color-ink-active);
+        background: var(--color-ink-active);
+        color: var(--color-white);
+      }
+    }
+  }
+}
