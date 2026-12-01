@@ -1,0 +1,21 @@
+section.hero(aria-labelledby="hero-title")
+  +picture(
+    [
+      { media: "(min-width: 1260px)", name: "hero-desktop", widths: [1260, 1920, 2520] },
+      { media: "(min-width: 744px)", name: "hero-tablet", widths: [744, 1488] },
+      { name: "hero-mobile", widths: [320, 640] },
+    ],
+    "Woman with curly hair wearing silver Bose headphones and looking up at the sky",
+    {
+      w: 640,
+      h: 1136,
+      sizes: "100vw",
+      lazy: false,
+      pictureClass: "hero__media",
+      imgClass: "hero__img",
+    },
+  )
+  .hero__inner.l-grid
+    svg.hero__wave(viewBox="0 0 63 76" aria-hidden="true" focusable="false")
+      use(href="#i-wave")
+    h1#hero-title.hero__title The world shades.#[br]Your music shines.
