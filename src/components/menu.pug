@@ -1,6 +1,7 @@
 .menu
   input#menu-toggle.menu__toggle(type="checkbox" aria-label="Menu" aria-controls="menu")
-  label.menu__burger(for="menu-toggle" aria-label="Open menu")
+  label.menu__burger(for="menu-toggle")
+    span.u-visually-hidden Open menu
     svg.burger(viewBox="0 0 24 24" aria-hidden="true" focusable="false")
       rect.burger__line.burger__line--top(y="4" width="24" height="2.67" rx="1.33")
       rect.burger__line.burger__line--mid(y="10.67" width="24" height="2.67" rx="1.33")
@@ -11,7 +12,8 @@
         a.logo.menu__logo(href="#top" aria-label="Bose, home")
           svg.logo__img(viewBox="0 0 2000 251" aria-hidden="true" focusable="false")
             use(href="#i-logo")
-        label.menu__close(for="menu-toggle" aria-label="Close menu")
+        label.menu__close(for="menu-toggle")
+          span.u-visually-hidden Close menu
           +icon("close")
       .menu__content
         nav(aria-label="Main")
