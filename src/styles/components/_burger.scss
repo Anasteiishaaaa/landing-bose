@@ -1,0 +1,21 @@
+@layer components {
+  .burger {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    fill: currentcolor;
+
+    &__line {
+      transform-box: fill-box;
+      transform-origin: left center;
+      transition: transform 0.2s ease;
+
+      &--top {
+        transform: scaleX(var(--burger-top, 1));
+      }
+
+      &--bottom {
+        transform: scaleX(var(--burger-bottom, 1));
+      }
+    }
+  }
+}

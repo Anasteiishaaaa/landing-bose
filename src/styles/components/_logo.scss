@@ -1,0 +1,14 @@
+@layer components {
+  .logo {
+    display: block;
+    width: var(--logo-w);
+    color: inherit;
+
+    &__img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2000 / 251;
+      fill: currentcolor;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+header.header
+  .header__bar.l-grid
+    a.logo.header__logo(href="#top" aria-label="Bose, home")
+      svg.logo__img(viewBox="0 0 2000 251" aria-hidden="true" focusable="false")
+        use(href="#i-logo")
+    .header__actions
+      a.call(href=site.phone.href aria-label=`Call ${site.phone.text}`)
+        span.call__number(aria-hidden="true")= site.phone.text
+        +icon("phone")
+      include menu.pug

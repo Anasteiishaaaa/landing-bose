@@ -1,0 +1,30 @@
+@layer components {
+  .call {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-height: 48px;
+    padding-inline: calc((48px - var(--icon-size)) / 2);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+
+    &__number {
+      max-width: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition:
+        max-width 0.3s ease,
+        opacity 0.3s ease;
+    }
+
+    @media (hover: hover) {
+      &:hover &__number,
+      &:focus-visible &__number {
+        max-width: 180px;
+        opacity: 1;
+      }
+    }
+  }
+}

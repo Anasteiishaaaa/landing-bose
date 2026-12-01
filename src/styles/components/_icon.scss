@@ -1,0 +1,9 @@
+@layer components {
+  .icon {
+    display: block;
+    flex: none;
+    width: var(--icon-size, 24px);
+    height: var(--icon-size, 24px);
+    fill: currentcolor;
+  }
+}

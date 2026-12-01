@@ -1,0 +1,36 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 10;
+    padding-block: var(--header-pad);
+    color: var(--color-ink);
+
+    &__bar {
+      align-items: center;
+    }
+
+    &__logo {
+      grid-column: 1 / span 1;
+
+      @include mq(md) {
+        grid-column: 1 / span 3;
+      }
+    }
+
+    &__actions {
+      display: flex;
+      grid-column: 2 / -1;
+      gap: var(--header-gap);
+      align-items: center;
+      justify-self: end;
+      margin-inline-end: calc((var(--icon-size) - 48px) / 2 + var(--icon-inset));
+
+      @include mq(md) {
+        grid-column: 4 / -1;
+      }
+    }
+  }
+}
