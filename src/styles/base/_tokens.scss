@@ -1,0 +1,77 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+@layer base {
+  :root {
+    @each $name, $value in $colors {
+      --color-#{$name}: #{$value};
+    }
+
+    --font-family: #{$font-family};
+
+    // сітка
+    --cols: #{map.get($grid, 'base', 'cols')};
+    --gutter: #{map.get($grid, 'base', 'gutter')};
+    --margin: #{map.get($grid, 'base', 'margin')};
+    --grid-max: #{$grid-max};
+
+    // розміри з макета (mobile first, 320)
+    --fs-title: #{rem(32)};
+    --fs-caption: #{rem(16)};
+    --icon-size: 18px;
+    --header-pad: 12px;
+    --header-gap: 0;
+    --icon-inset: 3px;
+    --logo-w: 128px;
+    --hero-h: 568px;
+    --hero-pb: 40px;
+    --wave-w: 48px;
+    --wave-gap: 16px;
+    --hero-gap: 64px;
+    --section-gap: 97px;
+    --title-gap: 48px;
+    --rec-gap: 39px;
+    --cat-h: 130px;
+    --cat-gap: 39px;
+    --cap-gap: 15px;
+    --banner-h: 200px;
+    --form-title-gap: 46px;
+
+    @include mq(md) {
+      --cols: #{map.get($grid, 'md', 'cols')};
+      --gutter: #{map.get($grid, 'md', 'gutter')};
+      --margin: #{map.get($grid, 'md', 'margin')};
+      --fs-title: #{rem(40)};
+      --fs-caption: #{rem(24)};
+      --icon-size: 24px;
+      --header-pad: 24px;
+      --header-gap: 16px;
+      --icon-inset: 4px;
+      --logo-w: 190px;
+      --hero-h: 992px;
+      --hero-pb: 64px;
+      --wave-w: 63px;
+      --wave-gap: 40px;
+      --hero-gap: 120px;
+      --section-gap: 122px;
+      --title-gap: 64px;
+      --cat-h: 184px;
+      --cat-gap: 68px;
+      --cap-gap: 22px;
+      --banner-h: 400px;
+      --form-title-gap: 46px;
+    }
+
+    @include mq(lg) {
+      --cols: #{map.get($grid, 'lg', 'cols')};
+      --gutter: #{map.get($grid, 'lg', 'gutter')};
+      --margin: #{map.get($grid, 'lg', 'margin')};
+      --fs-title: #{rem(48)};
+      --hero-h: 720px;
+      --wave-gap: 32px;
+      --section-gap: 120px;
+      --cat-h: 324px;
+      --banner-h: 456px;
+    }
+  }
+}
