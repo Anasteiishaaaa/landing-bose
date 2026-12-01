@@ -1,0 +1,3 @@
+mixin icon(name, size)
+  svg.icon(style=size ? `--icon-size: ${size}px` : false aria-hidden="true" focusable="false")&attributes(attributes)
+    use(href=`#i-${name}`)

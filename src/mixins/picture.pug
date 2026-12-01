@@ -1,0 +1,39 @@
+mixin picture(art, alt, opts)
+  - const o = Object.assign({ w: 800, h: 600, sizes: "100vw", lazy: true, imgClass: "", pictureClass: "" }, opts || {});
+  - const srcset = (name, sizeSet, ext) => sizeSet.map((w) => `/src/assets/images/${name}-${w}.${ext} ${w}w`).join(", ");
+  - const base = art[art.length - 1];
+  picture(class=o.pictureClass)
+    each frame in art.slice(0, -1)
+      source(
+        media=frame.media
+        type="image/avif"
+        srcset=srcset(frame.name, frame.widths, "avif")
+        sizes=o.sizes
+      )
+      source(
+        media=frame.media
+        type="image/webp"
+        srcset=srcset(frame.name, frame.widths, "webp")
+        sizes=o.sizes
+      )
+      source(
+        media=frame.media
+        type="image/jpeg"
+        srcset=srcset(frame.name, frame.widths, "jpg")
+        sizes=o.sizes
+      )
+    source(type="image/avif" srcset=srcset(base.name, base.widths, "avif") sizes=o.sizes)
+    source(type="image/webp" srcset=srcset(base.name, base.widths, "webp") sizes=o.sizes)
+    img(
+      class=o.imgClass
+      style=o.style
+      src=`/src/assets/images/${base.name}-${base.widths[base.widths.length - 1]}.jpg`
+      srcset=srcset(base.name, base.widths, "jpg")
+      sizes=o.sizes
+      alt=alt
+      width=o.w
+      height=o.h
+      loading=o.lazy ? "lazy" : false
+      fetchpriority=o.lazy ? false : "high"
+      decoding="async"
+    )

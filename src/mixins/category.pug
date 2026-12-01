@@ -1,0 +1,16 @@
+mixin category(item, title)
+  - const pos = item.pos;
+  - const style = `--pos: ${pos[0]}; --pos-md: ${pos[1] || pos[0]}; --pos-lg: ${pos[2] || pos[1] || pos[0]}`;
+  figure.category
+    +picture([{ name: item.image, widths: item.widths }], item.alt, {
+      w: item.w,
+      h: item.h,
+      sizes:
+        item.type === "wide"
+          ? "(min-width: 1260px) 672px, (min-width: 744px) 392px, 130px"
+          : "(min-width: 1260px) 324px, (min-width: 744px) 184px, 130px",
+      imgClass: "category__img",
+      style: style,
+    })
+    if title
+      figcaption.category__caption= title

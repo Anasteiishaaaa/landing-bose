@@ -1,0 +1,12 @@
+mixin product-card(product)
+  article.product-card&attributes(attributes)
+    +picture([{ name: product.image, widths: widths.product }], product.alt, {
+      w: 324,
+      h: 324,
+      sizes: "(min-width: 1260px) 324px, (min-width: 744px) 392px, 280px",
+      pictureClass: "product-card__media",
+      imgClass: "product-card__img",
+    })
+    h3.product-card__name= product.name
+    p.product-card__category= product.category
+    p.product-card__price $ #{ product.price }

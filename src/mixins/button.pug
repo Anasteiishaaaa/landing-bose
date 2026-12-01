@@ -1,0 +1,5 @@
+mixin button(text, variant = "dark", href = null)
+  if href
+    a.button(class=`button--${variant}` href=href)&attributes(attributes)= text
+  else
+    button.button(class=`button--${variant}` type="submit")&attributes(attributes)= text

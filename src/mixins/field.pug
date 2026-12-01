@@ -1,0 +1,22 @@
+mixin field(id, label, opts)
+  - const o = Object.assign({ type: "text", name: id, autocomplete: "off", textarea: false }, opts || {});
+  .field
+    label.u-visually-hidden(for=id)= label
+    if o.textarea
+      textarea.field__control.field__control--textarea(
+        id=id
+        name=o.name
+        rows="4"
+        placeholder=label
+        autocomplete=o.autocomplete
+        required
+      )
+    else
+      input.field__control(
+        id=id
+        name=o.name
+        type=o.type
+        placeholder=label
+        autocomplete=o.autocomplete
+        required
+      )
